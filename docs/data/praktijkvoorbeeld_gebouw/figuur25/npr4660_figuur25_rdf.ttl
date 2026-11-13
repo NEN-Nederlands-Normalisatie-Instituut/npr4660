@@ -24,13 +24,8 @@ ex-ont:Appartementencomplex a rdfs:Class ;
     rdfs:subClassOf nen2660:FunctionalEntity ;
     skos:prefLabel "Appartementencomplex"@nl .
 
-ex-ont:OnroerendGoed a rdfs:Class ;
-    rdfs:subClassOf nen2660:FunctionalEntity ;
-    skos:prefLabel "Onroerend goed"@nl ;
-    skos:definition "Vaste bestanddelen van een gebouw die niet verplaatsbaar zijn."@nl .
-
 ex-ont:RoerendGoed a rdfs:Class ;
-    rdfs:subClassOf nen2660:FunctionalEntity ;
+    rdfs:subClassOf nen2660:DiscreteObject, nen2660:TechnicalEntity ;
     skos:prefLabel "Roerend goed"@nl ;
     skos:definition "Losse objecten die verplaatsbaar zijn."@nl .
 
@@ -114,7 +109,27 @@ ex-ont:Wand a rdfs:Class ;
     rdfs:subClassOf nen2660:TechnicalEntity ;
     skos:prefLabel "Wand"@nl .
 
-ex-ont:Meubel a rdfs:Class ;
+ex-ont:Deurkozijn a rdfs:Class ;
+    rdfs:subClassOf nen2660:TechnicalEntity ;
+    skos:prefLabel "Deurkozijn"@nl .
+
+ex-ont:Raamkozijn a rdfs:Class ;
+    rdfs:subClassOf nen2660:TechnicalEntity ;
+    skos:prefLabel "Raamkozijn"@nl .
+
+ex-ont:Trap a rdfs:Class ;
+    rdfs:subClassOf nen2660:TechnicalEntity ;
+    skos:prefLabel "Trap"@nl .
+
+ex-ont:Postkast a rdfs:Class ;
+    rdfs:subClassOf nen2660:TechnicalEntity ;
+    skos:prefLabel "Postkast"@nl .
+
+ex-ont:Ventilatierooster a rdfs:Class ;
+    rdfs:subClassOf nen2660:TechnicalEntity ;
+    skos:prefLabel "Ventilatierooster"@nl .
+
+ex-ont:Meubel a rdfs:Class, ex-ont:RoerendGoed ;
     rdfs:subClassOf nen2660:TechnicalEntity ;
     rdfs:subClassOf nen2660:DiscreteObject ;
     skos:prefLabel "Meubel"@nl .
@@ -125,19 +140,41 @@ ex-ont:Meubel a rdfs:Class ;
 ex-data:Appartementencomplex_abcd a ex-ont:Appartementencomplex .
 
 # De fysieke implementaties van het complex: het gebouw en de constructie.
-ex-data:Appartementencomplex_gebouw_efgh a nen2660:PhysicalObject .
-ex-data:Gebouwconstructie_grsf a ex-ont:Gebouwconstructie .
+ex-data:Appartementencomplex_gebouw_defg a ex-ont:Gebouw .
+ex-data:Gebouwconstructie_qrst a ex-ont:Gebouwconstructie .
 
 # Roerend goed: meubels die het complex bevat maar geen vast bouwdeel zijn.
-ex-data:Kast_hjk a ex-ont:Meubel .
+ex-data:Kast_hijk a ex-ont:Meubel .
 ex-data:Tafel_uvwx a ex-ont:Meubel .
 
 # --- Relaties ---
 
-# Het functionele appartementencomplex wordt geïmplementeerd door het gebouw en de constructie.
-ex-data:Appartementencomplex_abcd nen2660:isImplementedBy ex-data:Appartementencomplex_gebouw_efgh,
-                                                           ex-data:Gebouwconstructie_grsf .
+# Het functionele appartementencomplex wordt geïmplementeerd door het gebouw;
+# de gebouwconstructie is volgens de figuur een deel van het gebouw (niet een directe implementatie van het complex).
+ex-data:Appartementencomplex_abcd nen2660:isImplementedBy ex-data:Appartementencomplex_gebouw_defg .
+ex-data:Appartementencomplex_gebouw_defg nen2660:hasPart ex-data:Gebouwconstructie_qrst .
 
 # Roerend goed via contains (bevat): niet-vaste objecten binnen het complex.
-ex-data:Appartementencomplex_abcd nen2660:contains ex-data:Kast_hjk,
-                                                    ex-data:Tafel_uvwx .
+ex-data:Appartementencomplex_gebouw_defg nen2660:contains ex-data:Kast_hijk,
+                                                           ex-data:Tafel_uvwx .
+
+# Klasseniveau-relaties uit de figuur.
+ex-ont:Appartementencomplex nen2660:isImplementedBy ex-ont:Gebouw .
+ex-ont:Gebouw nen2660:hasPart ex-ont:InpandigeRuimte, ex-ont:Gebouwconstructie .
+ex-ont:Gebouwconstructie nen2660:hasPart ex-ont:Pannendak,
+                                         ex-ont:Deur,
+                                         ex-ont:Deurkozijn,
+                                         ex-ont:Raam,
+                                         ex-ont:Raamkozijn,
+                                         ex-ont:Vloer,
+                                         ex-ont:Keukenblok,
+                                         ex-ont:Wand,
+                                         ex-ont:Trap,
+                                         ex-ont:Postkast,
+                                         ex-ont:Ventilatierooster .
+
+ex-ont:Binnenplaats nen2660:isImplementedBy ex-ont:Binnenplaatsruimte .
+ex-ont:Parkeergelegenheid nen2660:isImplementedBy ex-ont:Parkeergarageruimte .
+ex-ont:Etage nen2660:isImplementedBy ex-ont:Etageruimte .
+ex-ont:Hal nen2660:isImplementedBy ex-ont:Halruimte .
+ex-ont:Trappenhuis nen2660:isImplementedBy ex-ont:Trappenhuisruimte .

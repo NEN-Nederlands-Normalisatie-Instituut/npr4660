@@ -28,30 +28,39 @@ ex-ont:Gebouw a rdfs:Class ;
 
 # Het DiscreetGebouw is de fysieke schil; de InpandigeRuimteGebouw is het bijbehorende ruimtelijke gebied.
 ex-ont:DiscreetGebouw a rdfs:Class ;
+    # Harmonisatie met de overige figuren waarin dit supertype expliciet staat.
     rdfs:subClassOf nen2660:DiscreteObject ;
     skos:prefLabel "Discreet gebouw"@nl .
 
 ex-ont:InpandigeRuimteGebouw a rdfs:Class ;
     rdfs:subClassOf nen2660:SpatialRegion ;
-    rdfs:subClassOf nen2660:TechnicalEntity ;
-    rdfs:subClassOf ifc4_3:IfcBuilding ;
     skos:prefLabel "Inpandige ruimte gebouw"@nl .
 
 ex-ont:Etageruimte a rdfs:Class ;
-    rdfs:subClassOf ex-ont:InpandigeRuimteGebouw ;
+    rdfs:subClassOf nen2660:TechnicalEntity ;
     rdfs:subClassOf ifc4_3:IfcBuildingStorey ;
     skos:prefLabel "Etageruimte"@nl .
 
+ifc4_3:IfcSpatialElement rdfs:subClassOf nen2660:SpatialRegion .
+ifc4_3:IfcBuilding rdfs:subClassOf ifc4_3:IfcSpatialElement .
+ifc4_3:IfcBuildingStorey rdfs:subClassOf ifc4_3:IfcSpatialElement .
+
+# Etage is de functionele tegenhanger (FunctioneleEntiteit) van de Etageruimte.
+ex-ont:Etage a rdfs:Class ;
+    rdfs:subClassOf nen2660:FunctionalEntity, nen2660:SpatialRegion ;
+    skos:prefLabel "Etage"@nl .
+
 # --- Klassen: functioneel gebruik (VERA/BAG) ---
 
-# GebruiksFunctie is zowel een FunctioneleEntiteit als een RuimtelijkGebied.
+# GebruiksFunctie is een RuimtelijkGebied.
 ex-ont:GebruiksFunctie a rdfs:Class ;
-    rdfs:subClassOf nen2660:FunctionalEntity ;
     rdfs:subClassOf nen2660:SpatialRegion ;
+    rdfs:subClassOf bag:Gebruiksfunctie ;
     skos:prefLabel "Gebruiksfunctie"@nl .
 
 ex-ont:Woonfunctie a rdfs:Class ;
-    rdfs:subClassOf ex-ont:GebruiksFunctie ;
+    rdfs:subClassOf nen2660:FunctionalEntity ;
+    rdfs:subClassOf bag:Woonfunctie ;
     skos:prefLabel "Woonfunctie"@nl .
 
 # --- Klassen: BAG-registratie ---
@@ -68,12 +77,11 @@ ex-ont:Verblijfsobject a rdfs:Class ;
 # --- Instanties ---
 
 ex-data:Gebouw_bcd a ex-ont:Gebouw .
-ex-data:DiscreetGebouw_xyz a ex-ont:DiscreetGebouw .
-ex-data:InpandigeRuimteGebouw_1234 a ex-ont:InpandigeRuimteGebouw .
-ex-data:BegandeGrondRuimte_00 a ex-ont:Etageruimte .
+ex-data:Gebouwruimte_1234 a ex-ont:InpandigeRuimteGebouw, ifc4_3:IfcBuilding .
+ex-data:BeganeGrondRuimte_00 a ex-ont:Etageruimte .
 ex-data:Pand_xyz a ex-ont:Pand .
 ex-data:GebruiksFunctie_abcd a ex-ont:GebruiksFunctie .
-ex-data:KeukenRuimte_hijk a ex-ont:GebruiksFunctie .
+ex-data:KeukenRuimte_hijk a nen2660:SpatialRegion .
 ex-data:Woonfunctie_defg a ex-ont:Woonfunctie .
 ex-data:Verblijfsobject_uvw a ex-ont:Verblijfsobject .
 
@@ -81,16 +89,23 @@ ex-data:Verblijfsobject_uvw a ex-ont:Verblijfsobject .
 
 # Het gebouw heeft zowel een ruimtelijk als een discreet deel,
 # en is begrensd door het bijbehorende BAG-pand.
-ex-data:Gebouw_bcd nen2660:hasPart ex-data:InpandigeRuimteGebouw_1234,
-                                    ex-data:DiscreetGebouw_xyz ;
-    nen2660:isBoundedBy ex-data:Pand_xyz .
+ex-data:Gebouw_bcd nen2660:hasPart ex-data:Gebouwruimte_1234 .
+ex-ont:Gebouw nen2660:hasPart ex-ont:InpandigeRuimteGebouw, ex-ont:DiscreetGebouw .
+ex-ont:InpandigeRuimteGebouw nen2660:hasPart ex-ont:Etageruimte .
 
-ex-data:InpandigeRuimteGebouw_1234 nen2660:hasPart ex-data:BegandeGrondRuimte_00 .
+# Het BAG-pand wordt begrensd door het gebouw (Pand isBegrensdDoor Gebouw).
+ex-data:Pand_xyz nen2660:isBoundBy ex-data:Gebouw_bcd .
+
+ex-data:Gebouwruimte_1234 nen2660:hasPart ex-data:BeganeGrondRuimte_00,
+                                              ex-data:GebruiksFunctie_abcd .
 
 # Het BAG-pand bevat het bijbehorende verblijfsobject.
 ex-data:Pand_xyz nen2660:hasPart ex-data:Verblijfsobject_uvw .
+ex-data:Verblijfsobject_uvw nen2660:hasPart ex-data:GebruiksFunctie_abcd .
 
 # De woonfunctie wordt geïmplementeerd door de concrete gebruiksfunctie.
 ex-data:Woonfunctie_defg nen2660:isImplementedBy ex-data:GebruiksFunctie_abcd .
 
 ex-data:GebruiksFunctie_abcd nen2660:hasPart ex-data:KeukenRuimte_hijk .
+
+ex-ont:Etage nen2660:isImplementedBy ex-ont:Etageruimte .

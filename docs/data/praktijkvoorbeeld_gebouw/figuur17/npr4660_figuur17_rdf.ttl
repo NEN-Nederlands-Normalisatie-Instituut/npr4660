@@ -34,10 +34,16 @@ ex-ont:InpandigeRuimte a rdfs:Class ;
     rdfs:subClassOf nen2660:TechnicalEntity ;
     skos:prefLabel "Inpandige ruimte"@nl .
 
-# Netto-inhoud is de bruikbare ruimte; komt overeen met IfcSpace in IFC.
+# BuildingRoom: generiek 'ruimte'-concept uit het gebouwdomein.
+# (Voorlopig zelf gemunte IRI in de ex-ont-namespace; te herkoppelen aan een externe bouwvocabulaire indien gewenst.)
+ex-ont:BuildingRoom a rdfs:Class ;
+    skos:prefLabel "Building room"@en, "Ruimte"@nl .
+
+# Netto-inhoud is de bruikbare ruimte; komt overeen met IfcSpace in IFC en met een BuildingRoom.
 ex-ont:NettoInhoud a rdfs:Class ;
     rdfs:subClassOf ex-ont:InpandigeRuimte ;
     rdfs:subClassOf ifc4_3:IfcSpace ;
+    rdfs:subClassOf ex-ont:BuildingRoom ;
     skos:prefLabel "Netto-inhoud"@nl ;
     skos:definition "Inpandige ruimte bepaald volgens NEN 2580 netto-inhoud methode."@nl .
 
@@ -64,7 +70,7 @@ ex-ont:Wand a rdfs:Class ;
 # --- Instanties ---
 
 ex-data:Vergaderzaal_11_32 a ex-ont:Vergaderzaal .
-ex-data:NettoInhoudVergaderzaalruimte_11_32 a ex-ont:NettoInhoud .
+ex-data:NettoInhoudVergaderzaalruimte_11_32 a ex-ont:NettoInhoud, ifc4_3:IfcSpace, ex-ont:BuildingRoom .
 ex-data:BrutoInhoudVergaderzaalruimte_11_32 a ex-ont:BrutoInhoud .
 ex-data:TarraInhoudWand_1234 a ex-ont:TarraInhoud .
 ex-data:Wand_1234 a ex-ont:Wand .
@@ -75,8 +81,9 @@ ex-data:Wand_1234 a ex-ont:Wand .
 ex-data:Vergaderzaal_11_32 nen2660:isImplementedBy ex-data:NettoInhoudVergaderzaalruimte_11_32,
                                                     ex-data:BrutoInhoudVergaderzaalruimte_11_32 .
 
-# De bruto-inhoud bevat de tarra (het volume van de wand).
-ex-data:BrutoInhoudVergaderzaalruimte_11_32 nen2660:contains ex-data:TarraInhoudWand_1234 .
+# De bruto-inhoud heeft de tarra als deel (volumedecompositie, heeftDeel in de figuur).
+ex-data:BrutoInhoudVergaderzaalruimte_11_32 nen2660:hasPart ex-data:TarraInhoudWand_1234 .
 
 # De tarra-inhoud bevat de wand zelf als fysiek object.
 ex-data:TarraInhoudWand_1234 nen2660:contains ex-data:Wand_1234 .
+ex-data:BrutoInhoudVergaderzaalruimte_11_32 nen2660:contains ex-data:Wand_1234 .

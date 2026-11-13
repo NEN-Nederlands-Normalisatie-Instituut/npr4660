@@ -29,10 +29,6 @@ ex-ont:OnroerendGoed a rdfs:Class ;
     skos:prefLabel "Onroerend goed"@nl ;
     skos:definition "Vaste bestanddelen van een gebouw die niet verplaatsbaar zijn."@nl .
 
-ex-ont:RoerendGoed a rdfs:Class ;
-    rdfs:subClassOf nen2660:FunctionalEntity ;
-    skos:prefLabel "Roerend goed"@nl ;
-    skos:definition "Losse objecten die verplaatsbaar zijn."@nl .
 
 # --- Klassen: fysieke constructie (onroerend goed) ---
 
@@ -109,10 +105,36 @@ ex-data:Gebouwconstructie_qrst a ex-ont:Gebouwconstructie .
 
 # --- Relaties ---
 
-# Het functionele appartementencomplex wordt geïmplementeerd door het gebouw en de constructie.
-ex-data:Appartementencomplex_abcd nen2660:isImplementedBy ex-data:Appartementencomplex_gebouw_efgh,
-                                                           ex-data:Gebouwconstructie_qrst .
+# Het functionele appartementencomplex wordt geïmplementeerd door het gebouw;
+# de gebouwconstructie is volgens de figuur een deel van het gebouw (niet een directe implementatie van het complex).
+ex-data:Appartementencomplex_abcd nen2660:isImplementedBy ex-data:Appartementencomplex_gebouw_efgh .
+ex-data:Appartementencomplex_gebouw_efgh nen2660:hasPart ex-data:Gebouwconstructie_qrst .
 
 # Roerend goed: meubels zijn niet vast verbonden, modellering via contains (bevat).
-ex-data:Appartementencomplex_abcd nen2660:contains ex-data:Kast_ijkl,
-                                                    ex-data:Tafel_uvwx .
+ex-data:Appartementencomplex_gebouw_efgh nen2660:contains ex-data:Kast_ijkl,
+                                                           ex-data:Tafel_uvwx .
+
+# Onroerend en roerend goed (functionele entiteiten) worden geïmplementeerd door technische klassen.
+# Klasseniveau, conform de figuur (NEN 2660: FunctioneleEntiteit isImplementedBy TechnischeEntiteit).
+ex-ont:OnroerendGoed nen2660:isImplementedBy ex-ont:Gebouwconstructie,
+    ex-ont:Pannendak, ex-ont:Deur, ex-ont:Deurkozijn, ex-ont:Raam, ex-ont:Raamkozijn,
+    ex-ont:Vloer, ex-ont:Keukenblok, ex-ont:Wand, ex-ont:Trap, ex-ont:Postkast,
+    ex-ont:Ventilatierooster .
+
+# De bron bevat hier ten onrechte een tweede knoop "Onroerend goed".
+ex-ont:OnroerendGoed nen2660:isImplementedBy ex-ont:Meubel .
+
+# Aanvullende klasseniveau-relaties uit de figuur.
+ex-ont:Appartementencomplex nen2660:isImplementedBy ex-ont:Gebouw .
+ex-ont:Gebouw nen2660:hasPart ex-ont:Gebouwconstructie .
+ex-ont:Gebouwconstructie nen2660:hasPart ex-ont:Pannendak,
+                                         ex-ont:Deur,
+                                         ex-ont:Deurkozijn,
+                                         ex-ont:Raam,
+                                         ex-ont:Raamkozijn,
+                                         ex-ont:Vloer,
+                                         ex-ont:Keukenblok,
+                                         ex-ont:Wand,
+                                         ex-ont:Trap,
+                                         ex-ont:Postkast,
+                                         ex-ont:Ventilatierooster .

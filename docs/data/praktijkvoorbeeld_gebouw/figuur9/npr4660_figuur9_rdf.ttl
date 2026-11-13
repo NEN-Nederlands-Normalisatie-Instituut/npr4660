@@ -1,5 +1,4 @@
 @prefix ex-ont: <http://data.organization.com/def/> .
-@prefix ex-data: <http://data.organization.com/id/> .
 @prefix nen2660: <https://w3id.org/nen2660/def#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -16,17 +15,7 @@
 ex-ont:Gebouw a owl:Class ;
     skos:definition "Bouwwerk dat begrensd, betreedbaar en afsluitbaar is."@nl, "A structure that is enclosed, accessible and lockable."@en ;
     skos:prefLabel "Gebouw"@nl , "Building"@en ;
-    rdfs:subClassOf nen2660:PhysicalObject ;
-    rdfs:subClassOf [
-        a owl:Restriction ;
-        owl:onProperty nen2660:hasPart ;
-        owl:someValuesFrom ex-ont:DiscreetGebouw
-    ] ;
-    rdfs:subClassOf [
-        a owl:Restriction ;
-        owl:onProperty nen2660:hasPart ;
-        owl:someValuesFrom ex-ont:InpandigeRuimteGebouw
-    ] .
+    rdfs:subClassOf nen2660:PhysicalObject .
 
 ex-ont:InpandigeRuimteGebouw a rdfs:Class ;
     rdfs:subClassOf nen2660:SpatialRegion ;
@@ -37,27 +26,14 @@ ex-ont:DiscreetGebouw a rdfs:Class ;
     skos:prefLabel "Discreet gebouw"@nl .
 
 ex-ont:Etageruimte a rdfs:Class ;
-    rdfs:subClassOf nen2660:SpatialRegion ;
     rdfs:subClassOf nen2660:TechnicalEntity ;
     skos:prefLabel "Etageruimte"@nl .
 
-ex-ont:Gipswand a rdfs:Class ;
+ex-ont:GipsWand a rdfs:Class ;
     rdfs:subClassOf nen2660:TechnicalEntity ;
     skos:prefLabel "Gipswand"@nl .
 
-ex-data:Gebouw_123 a ex-ont:Gebouw .
-
-ex-data:DiscreetGebouw_123 a ex-ont:DiscreetGebouw .
-
-ex-data:InpandigeRuimteGebouw_123 a ex-ont:InpandigeRuimteGebouw .
-
-ex-data:Gipswand_123 a ex-ont:Gipswand .
-
-ex-data:Etageruimte_123 a ex-ont:Etageruimte .
-
-ex-data:Gebouw_123 nen2660:hasPart ex-data:DiscreetGebouw_123,
-                                    ex-data:InpandigeRuimteGebouw_123 .
-
-ex-data:InpandigeRuimteGebouw_123 nen2660:hasPart ex-data:Etageruimte_123 .
-
-ex-data:DiscreetGebouw_123 nen2660:hasPart ex-data:Gipswand_123 .
+ex-ont:Gebouw nen2660:hasPart ex-ont:InpandigeRuimteGebouw,
+                                    ex-ont:DiscreetGebouw .
+ex-ont:InpandigeRuimteGebouw nen2660:hasPart ex-ont:Etageruimte .
+ex-ont:DiscreetGebouw nen2660:hasPart ex-ont:GipsWand .

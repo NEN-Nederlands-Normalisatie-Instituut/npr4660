@@ -1,5 +1,4 @@
 @prefix ex-ont: <http://data.organization.com/def/> .
-@prefix ex-data: <http://data.organization.com/id/> .
 @prefix nen2660: <https://w3id.org/nen2660/def#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -46,6 +45,8 @@ ex-ont:VentilatieSysteem a rdfs:Class ;
     rdfs:subClassOf ifc4_3:IfcSystem ;
     skos:prefLabel "Ventilatiesysteem"@nl .
 
+ifc4_3:IfcSystem rdfs:subClassOf ifc4_3:IfcGroup .
+
 ex-ont:DiscreetGebouwShape a sh:NodeShape ;
     sh:targetClass ex-ont:DiscreetGebouw ;
     sh:property [
@@ -70,28 +71,44 @@ ex-ont:DraagConstructieShape a sh:NodeShape ;
         sh:message "Een DraagConstructie moet minimaal één DragendeWand als deel hebben."@nl ;
     ] .
 
-ex-ont:VentilatieSysteemShape a sh:NodeShape ;
-    sh:targetClass ex-ont:VentilatieSysteem ;
+ex-ont:VentilatieSysteemEenheidShape a sh:NodeShape ;
+    sh:targetClass ex-ont:VentilatieSysteemEenheid ;
     sh:property [
         sh:path nen2660:hasPart ;
         sh:qualifiedValueShape [ sh:class ex-ont:Ventilator ] ;
         sh:qualifiedMinCount 1 ;
-        sh:message "Een VentilatieSysteem moet minimaal één Ventilator als deel hebben."@nl ;
+        sh:message "Een VentilatieSysteemEenheid moet minimaal één Ventilator als deel hebben."@nl ;
     ] .
 
-ex-data:DiscreetGebouw_123 a ex-ont:DiscreetGebouw .
-ex-data:Ventilator_123 a ex-ont:Ventilator .
-ex-data:VentilatieSysteem_123 a ex-ont:VentilatieSysteem .
-ex-data:VentilatieSysteemEenheid_123 a ex-ont:VentilatieSysteemEenheid .
-ex-data:DragendeWand_123 a ex-ont:DragendeWand .
-ex-data:DraagConstructie_123 a ex-ont:DraagConstructie .
-ex-data:DraagConstructieSysteem_123 a ex-ont:DraagConstructieSysteem .
+ex-ont:VentilatieSysteemShape a sh:NodeShape ;
+    sh:targetClass ex-ont:VentilatieSysteem ;
+    sh:property [
+        sh:path [ sh:inversePath ifc:relatingGroup_IfcRelAssignsToGroup ] ;
+        sh:qualifiedValueShape [
+            sh:property [
+                sh:path ifc:relatedObjects_IfcRelAssigns ;
+                sh:qualifiedValueShape [ sh:class ex-ont:Ventilator ] ;
+                sh:qualifiedMinCount 1 ;
+            ]
+        ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "Een VentilatieSysteem moet via IfcRelAssignsToGroup minimaal één Ventilator als lid hebben."@nl ;
+    ] .
 
-ex-data:DiscreetGebouw_123 nen2660:hasPart ex-data:VentilatieSysteemEenheid_123, ex-data:DraagConstructie_123 .
+ex-ont:DiscreetGebouw nen2660:hasPart ex-ont:VentilatieSysteemEenheid,
+                                         ex-ont:DraagConstructie .
+ex-ont:DraagConstructie nen2660:hasPart ex-ont:DragendeWand .
+ex-ont:VentilatieSysteemEenheid nen2660:hasPart ex-ont:Ventilator .
 
-ex-data:VentilatieSysteem_123 nen2660:hasPart ex-data:Ventilator_123 .
-ex-data:DraagConstructie_123 nen2660:hasPart ex-data:DragendeWand_123 .
+# De figuur gebruikt hier groene klassen, ook voor Ventilator en Ventilatiesysteem.
+ex-ont:VentilatieSysteem a ifc4_3:IfcSystem .
+ex-ont:Ventilator a ifc4_3:IfcProduct .
 
-ex-data:RelAssignedToGroup_123 a ifc:IfcRelAssignedToGroup ;
-    ifc:relatingGroup ex-data:VentilatieSysteem_123 ;
-    ifc:relatedObjects ex-data:Ventilator_123 .
+# heeftLid: de IFC-systemen groeperen hun leden via IfcRelAssignsToGroup.
+ex-ont:RelAssignedToGroup_Ventilatie a ifc:IfcRelAssignsToGroup ;
+    ifc:relatingGroup_IfcRelAssignsToGroup ex-ont:VentilatieSysteem ;
+    ifc:relatedObjects_IfcRelAssigns ex-ont:Ventilator .
+
+ex-ont:RelAssignedToGroup_DraagConstructie a ifc:IfcRelAssignsToGroup ;
+    ifc:relatingGroup_IfcRelAssignsToGroup ex-ont:DraagConstructieSysteem ;
+    ifc:relatedObjects_IfcRelAssigns ex-ont:DragendeWand .

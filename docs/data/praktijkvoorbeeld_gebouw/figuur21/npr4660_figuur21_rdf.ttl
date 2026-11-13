@@ -58,16 +58,12 @@ ex-ont:Brandcompartiment a rdfs:Class ;
 
 ex-ont:Gebouw a rdfs:Class ;
     rdfs:subClassOf nen2660:PhysicalObject ;
+    rdfs:subClassOf nen2660:TechnicalEntity ;
     skos:prefLabel "Gebouw"@nl .
 
 # InpandigeRuimte is het technische ruimtelijk gebied dat de functionele ruimte implementeert.
-ex-ont:InpandigeRuimte a rdfs:Class ;
-    rdfs:subClassOf nen2660:SpatialRegion ;
-    rdfs:subClassOf nen2660:TechnicalEntity ;
-    skos:prefLabel "Inpandige ruimte"@nl .
-
 ex-ont:Etageruimte a rdfs:Class ;
-    rdfs:subClassOf ex-ont:InpandigeRuimte ;
+    rdfs:subClassOf nen2660:SpatialRegion, nen2660:TechnicalEntity ;
     skos:prefLabel "Etageruimte"@nl .
 
 # --- Instanties ---
@@ -78,14 +74,13 @@ ex-data:Vergaderzaal_11_32 a ex-ont:Vergaderzaal .
 ex-data:OK_1_01 a ex-ont:Operatiekamer .
 ex-data:BrandcompartimentB1 a ex-ont:Brandcompartiment .
 ex-data:Etageruimte_11 a ex-ont:Etageruimte .
-ex-data:Gebouw_ziekenhuis a ex-ont:Gebouw .
 
 # --- Relaties ---
 
 # Het ziekenhuis als functionele entiteit heeft etage 11 als onderdeel
 # en wordt fysiek geïmplementeerd door het gebouw.
 ex-data:ZiekenhuisUtrecht nen2660:hasPart ex-data:Etage_11 .
-ex-data:ZiekenhuisUtrecht nen2660:isImplementedBy ex-data:Gebouw_ziekenhuis .
+
 
 # Etage 11 bevat de vergaderzaal, operatiekamer en het brandcompartiment als functionele delen.
 ex-data:Etage_11 nen2660:hasPart ex-data:Vergaderzaal_11_32,
@@ -95,4 +90,11 @@ ex-data:Etage_11 nen2660:hasPart ex-data:Vergaderzaal_11_32,
 # De fysieke etageruimte is de technische implementatie van de functionele etage.
 ex-data:Etage_11 nen2660:isImplementedBy ex-data:Etageruimte_11 .
 
-ex-data:Gebouw_ziekenhuis nen2660:hasPart ex-data:Etageruimte_11 .
+ex-ont:Gebouw nen2660:hasPart ex-ont:Etageruimte .
+
+# Klasseniveau-implementaties uit de figuur.
+ex-ont:Vergaderzaal nen2660:isImplementedBy ex-ont:Etageruimte .
+ex-ont:Brandcompartiment nen2660:isImplementedBy ex-ont:Etageruimte .
+ex-ont:Operatiekamer nen2660:isImplementedBy ex-ont:Etageruimte .
+ex-ont:Verdieping nen2660:isImplementedBy ex-ont:Etageruimte .
+ex-ont:Ziekenhuis nen2660:isImplementedBy ex-ont:Gebouw .

@@ -4,7 +4,6 @@
 # InpandigeRuimte is tegelijk een RuimtelijkGebied en een TechnischeEntiteit.
 
 @prefix ex-ont: <http://data.organization.com/def/> .
-@prefix ex-data: <http://data.organization.com/id/> .
 @prefix nen2660: <https://w3id.org/nen2660/def#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -77,37 +76,11 @@ ex-ont:Trappenhuisruimte a rdfs:Class ;
     rdfs:subClassOf ex-ont:InpandigeRuimte ;
     skos:prefLabel "Trappenhuisruimte"@nl .
 
-# --- Instanties ---
-
-ex-data:Appartementencomplex_abcd a ex-ont:Appartementencomplex .
-ex-data:Binnenplaats_1 a ex-ont:Binnenplaats .
-ex-data:Parkeergelegenheid_1 a ex-ont:Parkeergelegenheid .
-ex-data:Etage_1 a ex-ont:Etage .
-ex-data:Hal_1 a ex-ont:Hal .
-ex-data:Trappenhuis_1 a ex-ont:Trappenhuis .
-
-ex-data:Gebouw_efgh a ex-ont:Gebouw .
-ex-data:Binnenplaatsruimte_1 a ex-ont:Binnenplaatsruimte .
-ex-data:Parkeergarageruimte_1 a ex-ont:Parkeergarageruimte .
-ex-data:Etageruimte_1 a ex-ont:Etageruimte .
-ex-data:Halruimte_1 a ex-ont:Halruimte .
-ex-data:Trappenhuisruimte_1 a ex-ont:Trappenhuisruimte .
-
-# --- Relaties ---
-
-# Het appartementencomplex als functionele entiteit wordt geïmplementeerd door het fysieke gebouw.
-ex-data:Appartementencomplex_abcd nen2660:isImplementedBy ex-data:Gebouw_efgh .
-
-# Het gebouw heeft de inpandige ruimten als fysieke onderdelen.
-ex-data:Gebouw_efgh nen2660:hasPart ex-data:Binnenplaatsruimte_1,
-                                     ex-data:Parkeergarageruimte_1,
-                                     ex-data:Etageruimte_1,
-                                     ex-data:Halruimte_1,
-                                     ex-data:Trappenhuisruimte_1 .
-
-# Elke inpandige ruimte wordt geïmplementeerd door de bijbehorende functionele entiteit.
-ex-data:Binnenplaatsruimte_1 nen2660:isImplementedBy ex-data:Binnenplaats_1 .
-ex-data:Parkeergarageruimte_1 nen2660:isImplementedBy ex-data:Parkeergelegenheid_1 .
-ex-data:Etageruimte_1 nen2660:isImplementedBy ex-data:Etage_1 .
-ex-data:Halruimte_1 nen2660:isImplementedBy ex-data:Hal_1 .
-ex-data:Trappenhuisruimte_1 nen2660:isImplementedBy ex-data:Trappenhuis_1 .
+# --- Klassenrelaties uit de figuur ---
+ex-ont:Appartementencomplex nen2660:isImplementedBy ex-ont:Gebouw .
+ex-ont:Gebouw nen2660:hasPart ex-ont:InpandigeRuimte .
+ex-ont:Binnenplaats nen2660:isImplementedBy ex-ont:Binnenplaatsruimte .
+ex-ont:Parkeergelegenheid nen2660:isImplementedBy ex-ont:Parkeergarageruimte .
+ex-ont:Etage nen2660:isImplementedBy ex-ont:Etageruimte .
+ex-ont:Hal nen2660:isImplementedBy ex-ont:Halruimte .
+ex-ont:Trappenhuis nen2660:isImplementedBy ex-ont:Trappenhuisruimte .

@@ -7,9 +7,7 @@
 @prefix ex-data: <http://data.organization.com/id/> .
 @prefix nen2660: <https://w3id.org/nen2660/def#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -36,14 +34,21 @@ ex-ont:DiscreetGebouw a rdfs:Class ;
 
 ex-ont:InpandigeRuimteGebouw a rdfs:Class ;
     rdfs:subClassOf nen2660:SpatialRegion ;
-    rdfs:subClassOf nen2660:TechnicalEntity ;
-    rdfs:subClassOf ifc4_3:IfcBuilding ;
     skos:prefLabel "Inpandige ruimte gebouw"@nl .
 
 ex-ont:Etageruimte a rdfs:Class ;
-    rdfs:subClassOf ex-ont:InpandigeRuimteGebouw ;
+    rdfs:subClassOf nen2660:TechnicalEntity ;
     rdfs:subClassOf ifc4_3:IfcBuildingStorey ;
     skos:prefLabel "Etageruimte"@nl .
+
+ifc4_3:IfcSpatialElement rdfs:subClassOf nen2660:SpatialRegion .
+ifc4_3:IfcBuilding rdfs:subClassOf ifc4_3:IfcSpatialElement .
+ifc4_3:IfcBuildingStorey rdfs:subClassOf ifc4_3:IfcSpatialElement .
+
+# Etage is de functionele tegenhanger (FunctioneleEntiteit) van de Etageruimte.
+ex-ont:Etage a rdfs:Class ;
+    rdfs:subClassOf nen2660:FunctionalEntity, nen2660:SpatialRegion ;
+    skos:prefLabel "Etage"@nl .
 
 # --- Klassen: draagconstructie en ventilatie (uit figuur 11) ---
 
@@ -59,6 +64,10 @@ ex-ont:DragendeWand a rdfs:Class ;
 ex-ont:GipsWand a rdfs:Class ;
     rdfs:subClassOf nen2660:TechnicalEntity ;
     skos:prefLabel "Gipswand"@nl .
+
+ex-ont:Kunstvoorwerp a rdfs:Class ;
+    rdfs:subClassOf nen2660:TechnicalEntity ;
+    skos:prefLabel "Kunstvoorwerp"@nl .
 
 ex-ont:VentilatieSysteemEenheid a rdfs:Class ;
     rdfs:subClassOf nen2660:DiscreteObject ;
@@ -77,6 +86,8 @@ ex-ont:VentilatieSysteem a rdfs:Class ;
     rdfs:subClassOf ifc4_3:IfcSystem ;
     skos:prefLabel "Ventilatiesysteem"@nl .
 
+ifc4_3:IfcSystem rdfs:subClassOf ifc4_3:IfcGroup .
+
 # --- Klassen: CORA/VERA bouwdelen (uit figuur 10) ---
 
 ex-ont:Bouwdeel a rdfs:Class ;
@@ -92,12 +103,13 @@ ex-ont:BouwkundigElement a rdfs:Class ;
 # --- Klassen: BAG en functionele entiteiten (uit figuur 13) ---
 
 ex-ont:GebruiksFunctie a rdfs:Class ;
-    rdfs:subClassOf nen2660:FunctionalEntity ;
     rdfs:subClassOf nen2660:SpatialRegion ;
+    rdfs:subClassOf bag:Gebruiksfunctie ;
     skos:prefLabel "Gebruiksfunctie"@nl .
 
 ex-ont:Woonfunctie a rdfs:Class ;
-    rdfs:subClassOf ex-ont:GebruiksFunctie ;
+    rdfs:subClassOf nen2660:FunctionalEntity ;
+    rdfs:subClassOf bag:Woonfunctie ;
     skos:prefLabel "Woonfunctie"@nl .
 
 ex-ont:Pand a rdfs:Class ;
@@ -108,75 +120,68 @@ ex-ont:Verblijfsobject a rdfs:Class ;
     rdfs:subClassOf bag:Verblijfsobject ;
     skos:prefLabel "Verblijfsobject"@nl .
 
-ex-ont:naam a rdf:Property ;
-    skos:prefLabel "Naam"@nl, "Name"@en .
-
 # --- Instanties ---
 
 ex-data:Gebouw_bcd a ex-ont:Gebouw .
-ex-data:DiscreetGebouw_xyz a ex-ont:DiscreetGebouw .
-ex-data:InpandigeRuimteGebouw_1234 a ex-ont:InpandigeRuimteGebouw .
-ex-data:BegandeGrondRuimte_00 a ex-ont:Etageruimte .
+ex-data:Gebouwruimte_1234 a ex-ont:InpandigeRuimteGebouw, ifc4_3:IfcBuilding .
+ex-data:BeganeGrondRuimte_00 a ex-ont:Etageruimte .
 ex-data:Pand_xyz a ex-ont:Pand .
 ex-data:GebruiksFunctie_abcd a ex-ont:GebruiksFunctie .
-ex-data:KeukenRuimte_hijk a ex-ont:GebruiksFunctie .
+ex-data:KeukenRuimte_hijk a nen2660:SpatialRegion .
 ex-data:Woonfunctie_defg a ex-ont:Woonfunctie .
 ex-data:Verblijfsobject_uvw a ex-ont:Verblijfsobject .
 
-ex-data:DraagConstructie_123 a ex-ont:DraagConstructie .
-ex-data:DragendeWand_123 a ex-ont:DragendeWand .
-ex-data:GipsWand_123 a ex-ont:GipsWand .
-ex-data:VentilatieSysteemEenheid_123 a ex-ont:VentilatieSysteemEenheid .
-ex-data:Ventilator_123 a ex-ont:Ventilator .
-ex-data:DraagConstructieSysteem_123 a ex-ont:DraagConstructieSysteem .
-ex-data:VentilatieSysteem_123 a ex-ont:VentilatieSysteem .
-
-ex-data:Bouwdeel_DraagConstructie_789 a ex-ont:Bouwdeel .
-ex-data:Bouwdeel_VentilatieSysteem_abc a ex-ont:Bouwdeel .
-ex-data:Bouwkundigelement_Ventilator_bcd a ex-ont:BouwkundigElement .
-ex-data:Bouwkundigelement_DragendeWand_def a ex-ont:BouwkundigElement .
 
 # --- Relaties: ruimtelijk en fysiek ---
 
-ex-data:Gebouw_bcd nen2660:hasPart ex-data:InpandigeRuimteGebouw_1234,
-                                    ex-data:DiscreetGebouw_xyz ;
-    nen2660:isBoundedBy ex-data:Pand_xyz .
+ex-data:Gebouw_bcd nen2660:hasPart ex-data:Gebouwruimte_1234 .
+ex-ont:Gebouw nen2660:hasPart ex-ont:InpandigeRuimteGebouw, ex-ont:DiscreetGebouw .
+ex-ont:InpandigeRuimteGebouw nen2660:hasPart ex-ont:Etageruimte .
 
-ex-data:InpandigeRuimteGebouw_1234 nen2660:hasPart ex-data:BegandeGrondRuimte_00 .
+# Het BAG-pand wordt begrensd door het gebouw (Pand isBegrensdDoor Gebouw).
+ex-data:Pand_xyz nen2660:isBoundBy ex-data:Gebouw_bcd .
+
+ex-data:Gebouwruimte_1234 nen2660:hasPart ex-data:BeganeGrondRuimte_00,
+                                              ex-data:GebruiksFunctie_abcd .
 
 ex-data:Pand_xyz nen2660:hasPart ex-data:Verblijfsobject_uvw .
+ex-data:Verblijfsobject_uvw nen2660:hasPart ex-data:GebruiksFunctie_abcd .
 
 ex-data:Woonfunctie_defg nen2660:isImplementedBy ex-data:GebruiksFunctie_abcd .
 ex-data:GebruiksFunctie_abcd nen2660:hasPart ex-data:KeukenRuimte_hijk .
 
+ex-ont:Etage nen2660:isImplementedBy ex-ont:Etageruimte .
+
 # --- Relaties: discreet gebouw met fysieke onderdelen ---
 
-ex-data:DiscreetGebouw_xyz nen2660:hasPart ex-data:DraagConstructie_123,
-                                            ex-data:VentilatieSysteemEenheid_123,
-                                            ex-data:GipsWand_123 .
+ex-ont:DiscreetGebouw nen2660:hasPart ex-ont:DraagConstructie,
+                                         ex-ont:VentilatieSysteemEenheid,
+                                         ex-ont:GipsWand,
+                                         ex-ont:Kunstvoorwerp .
 
-ex-data:DraagConstructie_123 nen2660:hasPart ex-data:DragendeWand_123 .
-ex-data:VentilatieSysteem_123 nen2660:hasPart ex-data:Ventilator_123 .
+ex-ont:DraagConstructie nen2660:hasPart ex-ont:DragendeWand .
+ex-ont:VentilatieSysteemEenheid nen2660:hasPart ex-ont:Ventilator .
 
 # --- Relaties: CORA/VERA Bouwdelen ---
-# Bouwdelen implementeren de fysieke onderdelen en bevatten BouwkundigElementen.
 
-ex-data:Bouwdeel_DraagConstructie_789 nen2660:isImplementedBy ex-data:DraagConstructie_123 ;
-    nen2660:hasPart ex-data:Bouwkundigelement_DragendeWand_def .
-
-ex-data:Bouwdeel_VentilatieSysteem_abc nen2660:isImplementedBy ex-data:VentilatieSysteemEenheid_123 ;
-    nen2660:hasPart ex-data:Bouwkundigelement_Ventilator_bcd .
-
-ex-data:Bouwkundigelement_DragendeWand_def nen2660:isImplementedBy ex-data:DragendeWand_123 .
-ex-data:Bouwkundigelement_Ventilator_bcd nen2660:isImplementedBy ex-data:Ventilator_123 .
+ex-ont:Bouwdeel nen2660:isImplementedBy ex-ont:GipsWand,
+                                         ex-ont:Kunstvoorwerp,
+                                         ex-ont:DragendeWand,
+                                         ex-ont:DraagConstructie,
+                                         ex-ont:VentilatieSysteemEenheid .
+ex-ont:Bouwdeel nen2660:hasPart ex-ont:BouwkundigElement .
+ex-ont:BouwkundigElement nen2660:isImplementedBy ex-ont:Ventilator .
 
 # --- Relaties: IFC-systemen ---
-# IfcRelAssignedToGroup koppelt de IFC-systeemgroepen aan hun leden.
+# De groene klassen worden hier direct als IFC-systemen/leden gebruikt, conform de figuur.
 
-ex-data:RelAssignedToGroup_DraagConstructie a ifc:IfcRelAssignedToGroup ;
-    ifc:relatingGroup ex-data:DraagConstructieSysteem_123 ;
-    ifc:relatedObjects ex-data:DragendeWand_123 .
+ex-ont:VentilatieSysteem a ifc4_3:IfcSystem .
+ex-ont:Ventilator a ifc4_3:IfcProduct .
 
-ex-data:RelAssignedToGroup_Ventilatie a ifc:IfcRelAssignedToGroup ;
-    ifc:relatingGroup ex-data:VentilatieSysteem_123 ;
-    ifc:relatedObjects ex-data:Ventilator_123 .
+ex-ont:RelAssignedToGroup_DraagConstructie a ifc:IfcRelAssignsToGroup ;
+    ifc:relatingGroup_IfcRelAssignsToGroup ex-ont:DraagConstructieSysteem ;
+    ifc:relatedObjects_IfcRelAssigns ex-ont:DragendeWand .
+
+ex-ont:RelAssignedToGroup_Ventilatie a ifc:IfcRelAssignsToGroup ;
+    ifc:relatingGroup_IfcRelAssignsToGroup ex-ont:VentilatieSysteem ;
+    ifc:relatedObjects_IfcRelAssigns ex-ont:Ventilator .
