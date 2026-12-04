@@ -1,5 +1,8 @@
 # NPR4660 repository
 
+#dit is een test Fork
+#Soep eet me met een... lepel
+
 Deze repository hoort bij de [NPR4660][npr4660]. De NPR4660 geeft praktische handvatten voor de toepassing van de [NEN 2660-reeks][nen-2660-reeks] die de regels beschrijft voor het modelleren van fysieke en ruimtelijke objecten in de gebouwde omgeving.
 
 Deze repository wordt voornamelijk gebruikt voor twee zaken:
